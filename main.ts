@@ -28,9 +28,13 @@ import path from 'node:path';
 
 // ---------------------------------------------------------------------------
 // Deterministic budgets (node counts, not time).
-// ---------------------------------------------------------------------------
-const TOTAL_NODE_BUDGET = 16000;
-const PER_PUZZLE_NODE_CAP = 6000;
+// Cut 2026-12-02 after the first submission timed out on the practice set:
+// the grader's CPU is slower than this machine, and per-node cost on 70x70
+// lines is high, so 16,000 nodes ran past the 60 s wall. 4,000 nodes keeps
+// the local worst case near 6 s. Self-test data: puzzles unsolved at 6,000
+// nodes stayed unsolved at 300,000, so the cut costs almost no solves.
+const TOTAL_NODE_BUDGET = 4000;
+const PER_PUZZLE_NODE_CAP = 1500;
 const COUNT_CAP = 4096; // cap on completion counts (heuristic only)
 const LINE_BRANCH_CAP = 48; // branch over whole-line completions up to this many
 
